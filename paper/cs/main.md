@@ -181,13 +181,7 @@ $$
 
 ### 4.1 实验设置
 
-**（1）工业场景及设备先验。** 实验采用包含装配、物料存储及生产辅助设施的真实工业车间。已有三维高斯场景包含1 828 777个原生高斯基元及350张配准RGB图像，其中306张为训练观测，44张为检索评价的留出观测。该划分用于本文亲和特征构建、提示选择及检索评价，原始高斯场景已预先完成重建。已有人工粗标注（M0 r29）提供33个设备的身份、类别和OBB，以及统一工业坐标系。其中包括物料车6个、装配夹具台3个、带黑色工件的夹具台5个、多层料架9个、蓝色箱组3个、立式移动冷风机3个、工作台2个及分隔式料架2个。图3展示原始工业场景及对应的设备空间先验。该先验为本文方法的已知输入，而非独立精细实例真值。
-
-![图3 工业场景及设备空间先验](./figures/Fig03_Industrial_Scene_and_Priors.png)
-
-**图3 工业场景及设备空间先验。** (a) 真实工业场景RGB图像；(b) 同一相机下的原始三维高斯场景及33个设备的粗包围框，边框颜色对应设备身份。
-
-**Fig. 3 Industrial scene and equipment spatial priors.** (a) A real industrial RGB observation; (b) the native Gaussian scene with coarse boxes for 33 equipment identities under the same camera. Box colors encode equipment identities.
+**（1）工业场景及设备先验。** 实验采用包含装配、物料存储及生产辅助设施的真实工业车间。已有三维高斯场景包含1 828 777个原生高斯基元及350张配准RGB图像，其中306张为训练观测，44张为检索评价的留出观测。该划分用于本文亲和特征构建、提示选择及检索评价，原始高斯场景已预先完成重建。已有人工粗标注（M0 r29）提供33个设备的身份、类别和OBB，以及统一工业坐标系。其中包括物料车6个、装配夹具台3个、带黑色工件的夹具台5个、多层料架9个、蓝色箱组3个、立式移动冷风机3个、工作台2个及分隔式料架2个。该先验为本文方法的已知输入，而非独立精细实例真值。
 
 **（2）对比方法与关系查询。** 参考ReLaGS[9]的关系引导主体实例分割任务，选取LangSplat[5]、THGS[7]及ReLaGS[9]作为外部对比方法。LangSplat采用已有语言高斯模型及原有语义响应流程；THGS在已有二维高斯溅射（2D Gaussian Splatting，2DGS）[17]场景及训练图像语义特征上构建层次化表示；ReLaGS沿用其层次实例、语义及关系预测机制，并对关系几何输入进行全局工业方向对齐。LangSplat与THGS接收完整英文关系描述，ReLaGS及本文方法接收对应关系三元组。外部方法保持各自原有查询规则，不使用本文的设备级身份、类别及粗框先验；ReLaGS仅共享全局方向标定。因此，外部对比用于考察已有工业先验条件下本文方法与现有方法直接应用的表现差异，而具体机制的作用通过相同先验下的内部对照进行分析。
 
@@ -226,23 +220,23 @@ $$
 
 #### 4.2.1 设备级三维空间关系表达
 
-图4展示工业场景中设备实体及其显式空间关系。设备关系图包含全部33个设备节点与2020条有向关系记录，其中左、右、前、后和邻近关系共1756条，扩展最近关系264条。30个可用或局部可用实例共包含613 549个原有高斯成员；其余3个设备O06、O11和O28保留身份、类别及空间属性。为展示全部设备的空间布局，图中使用已有粗候选或诊断高斯代理辅助显示这3个设备，但不将代理计入可用精细实例集合。
+图3展示工业场景中设备实体及其显式空间关系。设备关系图包含全部33个设备节点与2020条有向关系记录，其中左、右、前、后和邻近关系共1756条，扩展最近关系264条。30个可用或局部可用实例共包含613 549个原有高斯成员；其余3个设备O06、O11和O28保留身份、类别及空间属性。为展示全部设备的空间布局，图中使用已有粗候选或诊断高斯代理辅助显示这3个设备，但不将代理计入可用精细实例集合。
 
-![图4 工业三维空间关系图及代表性设备关系邻域](./figures/Fig04_Industrial_Relation_Graph_Enhanced.png)
+![图3 工业三维空间关系图及代表性设备关系邻域](./figures/Fig03_Industrial_Relation_Graph_Enhanced.png)
 
-**图4 工业三维空间关系图及代表性设备关系邻域。** 左侧保留真实设备布局并展示9条代表性空间关系；右侧分别展示O07物料车和O11蓝色箱组的代表性一跳关系邻域，包含5个和4个邻居。蓝色、橙色及青绿色分别表示左右、前后及邻近关系；方向箭头由主体指向参照客体，邻近关系以无向边表示。局部图布局不对应实际几何位置。*表示实例局部可用，†和虚线节点表示精细实例不可用，左侧相应代理仅用于展示。
+**图3 工业三维空间关系图及代表性设备关系邻域。** 左侧保留真实设备布局并展示9条代表性空间关系；右侧分别展示O07物料车和O11蓝色箱组的代表性一跳关系邻域，包含5个和4个邻居。蓝色、橙色及青绿色分别表示左右、前后及邻近关系；方向箭头由主体指向参照客体，邻近关系以无向边表示。局部图布局不对应实际几何位置。*表示实例局部可用，†和虚线节点表示精细实例不可用，左侧相应代理仅用于展示。
 
-**Fig. 4 Industrial 3D spatial relation graph and representative equipment relation neighborhoods.** The left view preserves the true equipment layout and shows nine representative relations. The right view illustrates one-hop neighborhoods of material cart O07 and blue bin group O11, containing five and four neighbors, respectively. Blue, orange, and teal denote left/right, front/behind, and near relations. Directional arrows point from subjects to reference objects; near links are undirected. Neighborhood layouts are abstract rather than metric. Asterisks denote partial availability; daggers and dashed nodes indicate unavailable fine instances, whose proxies on the left are for visualization only.
+**Fig. 3 Industrial 3D spatial relation graph and representative equipment relation neighborhoods.** The left view preserves the true equipment layout and shows nine representative relations. The right view illustrates one-hop neighborhoods of material cart O07 and blue bin group O11, containing five and four neighbors, respectively. Blue, orange, and teal denote left/right, front/behind, and near relations. Directional arrows point from subjects to reference objects; near links are undirected. Neighborhood layouts are abstract rather than metric. Asterisks denote partial availability; daggers and dashed nodes indicate unavailable fine instances, whose proxies on the left are for visualization only.
 
 O07具有可返回实例，而O11虽无可用精细实例，仍参与关系匹配，可作为目标或参照设备，体现了关系与实例可用性分离的特点。关系记录数量不作为独立关系预测准确率。
 
-图5以Q006“多层料架右侧的物料车”为例，展示由类别候选到目标设备O07的关系筛选过程，其定量结果见4.3节。
+图4以Q006“多层料架右侧的物料车”为例，展示由类别候选到目标设备O07的关系筛选过程，其定量结果见4.3节。
 
-![图5 空间关系约束下的同类设备筛选](./figures/Fig05_Relation_Constrained_Selection.png)
+![图4 空间关系约束下的同类设备筛选](./figures/Fig04_Relation_Constrained_Selection.png)
 
-**图5 空间关系约束下的同类设备筛选。** (a) 仅类别匹配；(b) 工业X/Y坐标下的候选与匹配关系，6个目标筛至O07，9个参照中6个满足关系；(c) 关系约束后结果。插图为轴向间隔 $l_{O07}^{x}-u_{O08}^{x}=0.697>0.02$，(a)(c)使用同一完整视角。
+**图4 空间关系约束下的同类设备筛选。** (a) 仅类别匹配；(b) 工业X/Y坐标下的候选与匹配关系，6个目标筛至O07，9个参照中6个满足关系；(c) 关系约束后结果。插图为轴向间隔 $l_{O07}^{x}-u_{O08}^{x}=0.697>0.02$，(a)(c)使用同一完整视角。
 
-**Fig. 5 Same-category equipment selection under spatial relation constraints.** (a) Category-only retrieval; (b) selection in industrial X/Y coordinates, reducing six targets to O07 with six of nine anchors satisfying the relation; (c) relation-constrained retrieval. The inset shows axial extent separation of 0.697 > 0.02. Panels (a,c) use the same full view.
+**Fig. 4 Same-category equipment selection under spatial relation constraints.** (a) Category-only retrieval; (b) selection in industrial X/Y coordinates, reducing six targets to O07 with six of nine anchors satisfying the relation; (c) relation-constrained retrieval. The inset shows axial extent separation of 0.697 > 0.02. Panels (a,c) use the same full view.
 
 #### 4.2.2 外部方法对比
 
@@ -259,17 +253,15 @@ O07具有可返回实例，而O11虽无可用精细实例，仍参与关系匹�
 | ReLaGS | 否 | 0.35 | 11.00 | 0.35 |
 | Ours | 是 | **63.70** | **84.33** | **70.21** |
 
-注：23条有效查询、44个查询—视角组合，采用SAM辅助参考；外部方法无设备级先验，基础3DGS/2DGS表示存在差异。
-
 LangSplat和THGS在复合关系描述下可能同时响应其他同类设备及参照对象。ReLaGS在当前场景中的投影mIoU为0.35%，44个有效评价组合中30个为空预测；经坐标对齐、层次索引及投影一致性复核，未发现明确工程错配。该结果仅反映现有方法在本场景中的直接应用表现，不能将整体差异归因于单一算法模块。
 
-图6进一步比较4条具有代表性的关系查询。在Q001“工作台左侧的冷风机”中，LangSplat和THGS均能够响应目标设备，本文进一步获得较集中的目标区域，查询平均IoU达到96.39%。对于Q003“物料车左侧的带黑色工件夹具台”，LangSplat同时响应部分料架、箱体及夹具，本文通过关系条件确定目标夹具台，展示视角IoU由13.1%提高至62.4%。在Q024“工作台附近的物料车”中，本文返回两个满足邻近条件的设备。相反，在Q019“工作台后方的蓝色箱组”中，匹配设备O11的精细实例不可用，本文未返回有效高斯区域，查询平均IoU为0；LangSplat和THGS在该查询中分别达到63.08%和55.66%。该失败案例说明，空间关系确定匹配身份并不意味着能够获得有效的精细三维区域，最终检索仍受到实例表达质量的约束。
+图5进一步比较4条具有代表性的关系查询。在Q001“工作台左侧的冷风机”中，LangSplat和THGS均能够响应目标设备，本文进一步获得较集中的目标区域，查询平均IoU达到96.39%。对于Q003“物料车左侧的带黑色工件夹具台”，LangSplat同时响应部分料架、箱体及夹具，本文通过关系条件确定目标夹具台，展示视角IoU由13.1%提高至62.4%。在Q024“工作台附近的物料车”中，本文返回两个满足邻近条件的设备。相反，在Q019“工作台后方的蓝色箱组”中，匹配设备O11的精细实例不可用，本文未返回有效高斯区域，查询平均IoU为0；LangSplat和THGS在该查询中分别达到63.08%和55.66%。该失败案例说明，空间关系确定匹配身份并不意味着能够获得有效的精细三维区域，最终检索仍受到实例表达质量的约束。
 
-![图6 空间关系引导实例检索定性对比](./figures/Fig06_Relation_Guided_Qualitative_Comparison.png)
+![图5 空间关系引导实例检索定性对比](./figures/Fig05_Relation_Guided_Qualitative_Comparison.png)
 
-**图6 空间关系引导实例检索定性对比。** 四行依次为Q001、Q003、Q024、Q019。绿色为参考，红色为预测，青色框为匹配参照；O11†虚线框为粗位置，精细预测为空。IoU为完整展示视角数值。
+**图5 空间关系引导实例检索定性对比。** 四行依次为Q001、Q003、Q024、Q019。绿色为参考，红色为预测，青色框为匹配参照；O11†虚线框为粗位置，精细预测为空。IoU为完整展示视角数值。
 
-**Fig. 6 Qualitative comparison of spatial relation-guided instance retrieval.** Rows show Q001, Q003, Q024, and Q019. Green denotes references, red predictions, and cyan boxes matched anchors. The dashed O11† box marks only its coarse location; its fine prediction is empty. IoUs are full-view values.
+**Fig. 5 Qualitative comparison of spatial relation-guided instance retrieval.** Rows show Q001, Q003, Q024, and Q019. Green denotes references, red predictions, and cyan boxes matched anchors. The dashed O11† box marks only its coarse location; its fine prediction is empty. IoUs are full-view values.
 
 由表2可知，本文在5类关系组中均取得最高的平均投影IoU，前方和邻近分别达到70.57%和69.94%。后方关系表现相对较低（49.14%），与该组包含不可用精细实例等困难查询有关。
 
@@ -284,8 +276,6 @@ LangSplat和THGS在复合关系描述下可能同时响应其他同类设备及�
 | 前方 | 5 | 10 | 18.37 | 0.00 | 0.00 | **70.57** |
 | 后方 | 5 | 10 | 23.22 | 11.13 | 1.23 | **49.14** |
 | 邻近 | 4 | 8 | 19.14 | 0.00 | 0.00 | **69.94** |
-
-注：数值为各关系组内有效查询等权平均的投影IoU，评价参考与表1相同。
 
 补充图S1中，本文逐查询IoU中位数为66.25%，四分位数为54.14%及77.96%；19条查询的IoU不低于50%，而LangSplat、THGS及ReLaGS分别为5、2和0条。本文在21条查询上严格优于全部外部方法，低分查询亦保留在统计中。
 
@@ -304,19 +294,17 @@ LangSplat和THGS在复合关系描述下可能同时响应其他同类设备及�
 | Ours | ✓ | ✓ | 精细实例可用性 | **63.70** | **84.33** | 70.21 |
 | 补充：Box-based (all 33) | — | ✓ | 全部粗框 | 68.07 | 72.51 | 90.94 |
 
-注：Box-based与Ours的匹配、返回身份相同，仅成员不同；all 33同时放宽可用性。粗体为前三项最佳值。
+在设备先验、精细高斯成员及类别匹配相同的情况下，引入空间关系约束使投影mIoU由46.52%提高至63.70%，Precision由59.18%提高至84.33%，而Recall仅下降0.33个百分点。图6(a)展示23条查询的逐查询IoU差值，其中20条取得改善、2条保持不变、1条下降，Q006、Q007和Q024分别提高53.07、50.04和45.65个百分点。相比之下，图6(b)所示精细实例表达的平均IoU增益为0.75个百分点，其具体原因将在第4.4节分析。
 
-在设备先验、精细高斯成员及类别匹配相同的情况下，引入空间关系约束使投影mIoU由46.52%提高至63.70%，Precision由59.18%提高至84.33%，而Recall仅下降0.33个百分点。图7(a)展示23条查询的逐查询IoU差值，其中20条取得改善、2条保持不变、1条下降，Q006、Q007和Q024分别提高53.07、50.04和45.65个百分点。相比之下，图7(b)所示精细实例表达的平均IoU增益为0.75个百分点，其具体原因将在第4.4节分析。
+![图6 空间关系与精细实例的机制贡献](./figures/Fig06_Relation_and_Entity_Mechanism_Contribution.png)
 
-![图7 空间关系与精细实例的机制贡献](./figures/Fig07_Relation_and_Entity_Mechanism_Contribution.png)
+**图6 空间关系与精细实例的机制贡献。** (a) Ours相对w/o Relation的逐查询IoU差值；(b) Ours相对同可用性Box-based的逐查询IoU差值。两图使用相同23条查询、关系分组和纵轴范围，虚线表示平均差值；正、负及零变化分别以蓝色、橙色和空心圆表示。
 
-**图7 空间关系与精细实例的机制贡献。** (a) Ours相对w/o Relation的逐查询IoU差值；(b) Ours相对同可用性Box-based的逐查询IoU差值。两图使用相同23条查询、关系分组和纵轴范围，虚线表示平均差值；正、负及零变化分别以蓝色、橙色和空心圆表示。
-
-**Fig. 7 Contributions of spatial relation constraints and fine-instance representation.** (a) Query-wise IoU differences between Ours and w/o Relation; (b) differences between Ours and availability-matched Box-based. Both panels share the same 23 queries, relation groups, and vertical range. Dashed lines indicate mean differences; blue, orange, and open circles indicate positive, negative, and zero changes.
+**Fig. 6 Contributions of spatial relation constraints and fine-instance representation.** (a) Query-wise IoU differences between Ours and w/o Relation; (b) differences between Ours and availability-matched Box-based. Both panels share the same 23 queries, relation groups, and vertical range. Dashed lines indicate mean differences; blue, orange, and open circles indicate positive, negative, and zero changes.
 
 为解释空间关系约束所带来的变化，进一步统计参考外响应（FP）及参考区域漏选（FN）。以各视角的参考掩膜面积为分母，沿用式(12)的平均方式，引入关系约束后平均 $\mathrm{FP}/|R|$ 由70.67%降至10.23%，而平均 $\mathrm{FN}/|R|$ 仅由29.46%变为29.79%。这表明该机制主要减少非目标设备的区域响应，而非通过改变高斯实例成员提高目标覆盖率。此处 $\mathrm{FP}/|R|$ 为相对于参考区域面积的额外响应量，并非以背景面积为分母的假正率。
 
-图5的Q006中，6个物料车候选仅O07满足关系，且9个料架中有6个与其满足右侧关系。在frame_000321中，筛选前后与参考交集均为29 471像素、漏选均为719像素，参考外响应由38 965降至505像素，IoU由42.6%提高至96.0%。
+图4的Q006中，6个物料车候选仅O07满足关系，且9个料架中有6个与其满足右侧关系。在frame_000321中，筛选前后与参考交集均为29 471像素、漏选均为719像素，参考外响应由38 965降至505像素，IoU由42.6%提高至96.0%。
 
 除减少不满足条件的同类候选外，关系条件还能够在相同类别中确定不同目标。表4比较目标类别均为物料车的Q006、Q013和Q024。三条查询均具有O07、O27、O29、O30、O32和O33共6个初始目标候选，但随着关系及参照对象变化，分别返回O07、O27，以及O30和O32。对应查询平均IoU为96.27%、92.28%和76.00%。
 
@@ -336,29 +324,29 @@ LangSplat和THGS在复合关系描述下可能同时响应其他同类设备及�
 
 ### 4.4 高斯实例表达对检索区域的影响
 
-在相同设备匹配及可用性条件下，精细成员相较Box-based使Precision提高14.00个百分点，Recall下降13.51个百分点，投影mIoU提高0.75个百分点（表3）。图7(b)中12条查询IoU提高、10条下降、1条不变。平均 $\mathrm{FP}/|R|$ 由34.95%降至10.23%，$\mathrm{FN}/|R|$ 由16.28%升至29.79%，表明精细成员筛选在减少非目标响应的同时可能遗漏目标结构。
+在相同设备匹配及可用性条件下，精细成员相较Box-based使Precision提高14.00个百分点，Recall下降13.51个百分点，投影mIoU提高0.75个百分点（表3）。图6(b)中12条查询IoU提高、10条下降、1条不变。平均 $\mathrm{FP}/|R|$ 由34.95%降至10.23%，$\mathrm{FN}/|R|$ 由16.28%升至29.79%，表明精细成员筛选在减少非目标响应的同时可能遗漏目标结构。
 
 补充图S3以多层料架O09为例，展示从粗候选到精细成员的实际提取过程。该设备使用2个真实训练参考视角及14个有效提示点。99 089个粗候选高斯经亲和阈值筛选后保留77 804个，再经冲突分配得到71 325个最终成员。提取结果保留了较多架体结构并减少部分周围模糊基元，但未保留的集合中仍存在部分杆件。该例说明亲和特征能够在粗框内部进一步选择成员，同时其筛选结果并不等同于完整的目标真值。
 
-图8比较两种典型变化。对于Q007“蓝色箱组右侧的多层料架”，粗候选包含相邻箱体等非目标区域，精细提取将展示视角的参考外响应由13 188个像素降至337个，参考漏选由963个增加至2 072个，IoU由38.6%提高至76.3%。对于Q011“蓝色箱组前方的装配夹具台”，精细提取虽然减少了部分非目标响应，却未充分保留上部夹具等结构，参考漏选由1 875个像素增至11 857个，IoU由71.7%下降至48.4%。两个结果表明，精细实例表达的最终收益与粗框污染程度、目标结构复杂性及局部亲和特征有关。
+图7比较两种典型变化。对于Q007“蓝色箱组右侧的多层料架”，粗候选包含相邻箱体等非目标区域，精细提取将展示视角的参考外响应由13 188个像素降至337个，参考漏选由963个增加至2 072个，IoU由38.6%提高至76.3%。对于Q011“蓝色箱组前方的装配夹具台”，精细提取虽然减少了部分非目标响应，却未充分保留上部夹具等结构，参考漏选由1 875个像素增至11 857个，IoU由71.7%下降至48.4%。两个结果表明，精细实例表达的最终收益与粗框污染程度、目标结构复杂性及局部亲和特征有关。
 
-![图8 设备级高斯实例表达对关系检索区域的影响](./figures/Fig08_Entity_Representation_Effect_on_Retrieval.png)
+![图7 设备级高斯实例表达对关系检索区域的影响](./figures/Fig07_Entity_Representation_Effect_on_Retrieval.png)
 
-**图8 设备级高斯实例表达对关系检索区域的影响。** 在相同匹配身份、空间关系及可用性条件下比较同可用性粗候选与精细实例。上行为Q007（frame_000185），下行为Q011（frame_000177）；依次展示SAM辅助参考、粗候选及精细实例，绿色、橙色、紫色分别表示TP、FP及FN。局部图采用包含参考和两种预测全部前景的共同ROI，IoU为完整评价视角数值。
+**图7 设备级高斯实例表达对关系检索区域的影响。** 在相同匹配身份、空间关系及可用性条件下比较同可用性粗候选与精细实例。上行为Q007（frame_000185），下行为Q011（frame_000177）；依次展示SAM辅助参考、粗候选及精细实例，绿色、橙色、紫色分别表示TP、FP及FN。局部图采用包含参考和两种预测全部前景的共同ROI，IoU为完整评价视角数值。
 
-**Fig. 8 Effect of device-level Gaussian instance representation on relational retrieval regions.** Availability-matched coarse candidates and refined instances are compared under identical matched identities, spatial relations, and availability conditions. Rows show Q007 (frame_000185) and Q011 (frame_000177). Columns present SAM-assisted references, coarse candidates, and refined instances. Green, orange, and purple indicate TP, FP, and FN. Each shared ROI contains all reference and predicted foreground pixels; IoUs are computed over the full evaluation view.
+**Fig. 7 Effect of device-level Gaussian instance representation on relational retrieval regions.** Availability-matched coarse candidates and refined instances are compared under identical matched identities, spatial relations, and availability conditions. Rows show Q007 (frame_000185) and Q011 (frame_000177). Columns present SAM-assisted references, coarse candidates, and refined instances. Green, orange, and purple indicate TP, FP, and FN. Each shared ROI contains all reference and predicted foreground pixels; IoUs are computed over the full evaluation view.
 
 进一步放宽实例可用性条件，允许全部33个设备的粗候选参与返回时，投影mIoU和Recall分别达到68.07%和90.94%，高于完整方法，而Precision为72.51%。该配置同时改变了成员选择和可返回设备范围，因此不能作为精细成员筛选的单因素消融。结果说明，粗空间先验已经具备较强的目标覆盖能力，在当前评价条件下，精细实例表达并未获得全面的指标优势。其主要作用在于减少非目标区域响应并提供具有唯一设备归属的三维高斯成员；在重建缺失或设备结构复杂的情况下，仍需改善目标成员的保留能力。
 
 ### 4.5 三维实例输出与在线检索效率
 
-图9展示Q006的三维输出。一次查询返回O07的27 176个固定高斯成员，斜视及侧视均采用同一成员集合进行完整场景投影和独立渲染，无需重复查询或分割。该图展示实际三维输出形式，不作为跨视角准确率评价。
+图8展示Q006的三维输出。一次查询返回O07的27 176个固定高斯成员，斜视及侧视均采用同一成员集合进行完整场景投影和独立渲染，无需重复查询或分割。该图展示实际三维输出形式，不作为跨视角准确率评价。
 
-![图9 关系检索结果的多视角三维表达](./figures/Fig09_Multiview_Relational_Retrieval.png)
+![图8 关系检索结果的多视角三维表达](./figures/Fig08_Multiview_Relational_Retrieval.png)
 
-**图9 关系检索结果的多视角三维表达。** 两列为斜视、侧视，上行为完整场景，下行为独立实例。O28†仅表示参照粗范围；独立实例裁剪并放大显示。
+**图8 关系检索结果的多视角三维表达。** 两列为斜视、侧视，上行为完整场景，下行为独立实例。O28†仅表示参照粗范围；独立实例裁剪并放大显示。
 
-**Fig. 9 Multi-view 3D representation of a relational retrieval result.** Columns show oblique and side views. The top row shows the full scene; the bottom shows the cropped and enlarged isolated instance. O28† denotes only its coarse extent.
+**Fig. 8 Multi-view 3D representation of a relational retrieval result.** Columns show oblique and side views. The top row shows the full scene; the bottom shows the cropped and enlarged isolated instance. O28† denotes only its coarse extent.
 
 表5比较各方法的在线查询和两个固定视角的输出耗时。实验使用同一RTX A6000 GPU，每条查询预热1次，进行3次CUDA同步测量，取中位数后对25条查询平均，不计模型加载及文件导出。本文在线查询耗时为2.58 ms，端到端计算耗时为20.07 ms。由于关系和设备高斯成员已在离线阶段建立，且主评价查询直接命中已知类别别名，在线阶段主要执行目录匹配、关系筛选及索引访问。LangSplat查询阶段还包含文本编码、像素特征解码及后处理，因此表5反映各方法在本次实际查询与输出协议下的计算差异，而非相同中间表示或相同监督条件下的纯算法速度比较。
 
@@ -372,8 +360,6 @@ LangSplat和THGS在复合关系描述下可能同时响应其他同类设备及�
 | THGS | 10.73 | 44.89 | 55.57 |
 | ReLaGS | 106.59 | 21.30 | 127.79 |
 | Ours | **2.58** | **17.45** | **20.07** |
-
-注：25条查询各输出2个938×528视角，各阶段及端到端时间独立测量；不含离线构建、加载和导出。
 
 本文一次性场景共享亲和特征训练耗时1 852.45 s（约30.87 min）。后续设备实例构建复用同一检查点，完成全部33个设备的提取尝试而未增加亲和训练，其中9个既有可用实例的成员保持不变。原始场景重建、设备粗先验准备及离线实例提取均具有额外成本，由于其他方法历史离线记录不完整，本文仅对在线检索效率进行统一比较。
 
@@ -422,30 +408,4 @@ LangSplat和THGS在复合关系描述下可能同时响应其他同类设备及�
 [17] HUANG B, YU Z, CHEN A, et al. 2D Gaussian splatting for geometrically accurate radiance fields[C]//ACM SIGGRAPH 2024 Conference Papers. 2024. DOI: [10.1145/3641519.3657428](https://doi.org/10.1145/3641519.3657428).
 
 [18] YESHWANTH C, LIU Y C, NIEßNER M, et al. ScanNet++: A high-fidelity dataset of 3D indoor scenes[C]//Proceedings of the IEEE/CVF International Conference on Computer Vision. 2023: 12-22. DOI: [10.1109/ICCV51070.2023.00008](https://doi.org/10.1109/ICCV51070.2023.00008).
-
-## 补充材料
-
-### 补充图S1 逐查询投影IoU分布
-
-![图S1 各方法的逐查询IoU分布](./figures/FigS01_Query_Performance_Distribution.png)
-
-**图S1 各方法的逐查询IoU分布。** 每种方法包含全部23条有效查询，散点表示单条查询的平均投影IoU，箱体为第一至第三四分位数，中线为中位数，菱形为均值，须线为1.5倍四分位距内的实际极值。散点仅在横向作显示抖动。
-
-**Fig. S1 Query-wise distribution of projection IoU.** All 23 evaluated queries are shown for each method. Boxes span the first to third quartiles, center lines indicate medians, diamonds indicate means, and whiskers extend to observations within 1.5 IQR. Points are jittered horizontally only.
-
-### 补充图S2 同类设备在不同关系条件下的筛选结果
-
-![图S2 同类别设备在不同关系条件下的判定余量与目标集合](./figures/FigS02_Query_Conditioned_Target_Sets.png)
-
-**图S2 同类别设备在不同关系条件下的判定余量与目标集合。** (a) Q006，多层料架右侧的物料车，返回O07；(b) Q013，分隔式料架前方的物料车，返回O27；(c) Q024，工作台附近的物料车，返回O30与O32。各图采用相同6个物料车候选及其身份顺序。红色表示正余量及匹配目标，灰色表示不满足关系的候选，虚线为零判定边界。余量采用SfM相对单位，仅用于解释各自的几何判定条件，不作为不同关系之间的统一置信度。
-
-**Fig. S2 Relation decision margins and query-conditioned target sets within the same equipment category.** (a) Q006: carts to the right of multi-tier racks, returning O07; (b) Q013: carts in front of compartmented racks, returning O27; (c) Q024: carts near workbenches, returning O30 and O32. All panels share the same six cart identities and order. Red indicates positive margins and selected targets, gray denotes rejected candidates, and the dashed line marks the zero decision boundary. Margins are in relative SfM units and are not cross-relation confidence scores.
-
-### 补充图S3 设备高斯成员提取过程
-
-![图S3 工业设备高斯实例的实际提取过程](./figures/FigS03_Equipment_Instance_Extraction.png)
-
-**图S3 工业设备高斯实例的实际提取过程。** 以多层料架O09为例：(a)(b) 两个真实训练参考视角（frame_000295、frame_000296），绿色为提示掩膜，黄色点为实际使用的正提示；(c) 粗候选高斯；(d) 尺度门控亲和度响应；(e) 最终精细实例；(f) 未保留高斯集合。(c)—(f)采用相同斜视相机及裁剪范围，亲和度色标为0～1，阈值为0.85。未保留集合包含冲突分配的影响，不等同于背景真值。
-
-**Fig. S3 Actual extraction of an equipment Gaussian instance.** Multi-tier rack O09: (a,b) two real training reference views with prompt masks in green and accepted positive points in yellow; (c) coarse candidates; (d) gated affinity response; (e) final refined instance; (f) excluded Gaussian subset. Panels (c–f) share the same oblique camera and crop. Affinities range from 0 to 1, with threshold 0.85. Exclusions include inter-instance conflict assignment and are not background ground truth.
 

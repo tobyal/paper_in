@@ -12,7 +12,7 @@
 - `sync_paper.ps1`：扫描、SHA-256、增量ZIP及SSH上传。
 - `sync_paper_server.py`：校验、独立稀疏worktree、精确提交及普通push。
 
-连接参数沿用`sync.config.json`，不包含敏感信息。旧`sync.cmd`、`sync.ps1`及`tools/remote_sync.py`保留为转发入口，统一调用这三个脚本。
+连接参数保存在必要的`sync.config.json`中，不包含敏感信息。日常只使用上述三个脚本。
 
 ## 文件规则
 
@@ -46,4 +46,4 @@ Git公共目录通过Git查询。发布worktree基于远端main、使用分离HE
 - 符号链接、junction及越界路径会被拒绝。
 - 日常仅提交本次清单中`paper/`下允许发布的文件。根目录prompt和ignore不自动提交。
 
-首次部署才使用`sync_paper.ps1 -Initialize`追加忽略规则及发布prompt；当前项目已初始化，日常不需要此参数。既有功能测试见`TESTING.md`，本次仅针对文件名统一与PNG过滤做必要验证。
+首次部署才使用`sync_paper.ps1 -Initialize`追加忽略规则及发布prompt；当前项目已初始化，日常不需要此参数。旧入口与历史测试材料已移出paper，归档在项目`logs/paper_sync_cleanup_20261203/`，不参与日常同步。

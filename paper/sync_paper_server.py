@@ -88,7 +88,7 @@ class Sync:
             if self.state['origin']!=self.cfg['origin'] or self.state['worktree']!=str(self.work):fail('Existing publication state belongs to another repository.')
         else:self.state={'origin':self.cfg['origin'],'worktree':str(self.work),'files':{}}
         if not self.work.exists():
-            if not self.init:fail('Publication worktree is not initialized. Run sync.ps1 -Initialize once.')
+            if not self.init:fail('Publication worktree is not initialized. Run sync_paper.ps1 -Initialize once.')
             self.git(self.repo,'worktree','add','--detach','--no-checkout',str(self.work),remote)
             self.git(self.work,'sparse-checkout','set','--no-cone','--stdin',data=b'/paper/\n/prompt.md\n/.gitignore\n/.gitattributes\n')
             self.git(self.work,'checkout','--detach',remote)

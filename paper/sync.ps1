@@ -11,6 +11,12 @@ $jobRoot = Join-Path ([IO.Path]::GetTempPath()) ('paper-sync-' + [Guid]::NewGuid
 [IO.Directory]::CreateDirectory($jobRoot) | Out-Null
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 function Write-Utf8($Path, $Value) { [IO.File]::WriteAllText($Path, $Value, $utf8) }
+function File-Hash($Path) {
+    $algorithm = [Security.Cryptography.SHA256]::Create()
+    $stream = [IO.File]::OpenRead($Path)
+    try { return [BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-','').ToLowerInvariant() }
+    finally { $stream.Dispose(); $algorithm.Dispose() }
+}
 function Invoke-Native($Program, $Arguments) {
     $result = & $Program @Arguments
     if ($LASTEXITCODE -ne 0) { throw "$Program failed (exit $LASTEXITCODE): $($result -join "`n")" }
@@ -42,13 +48,13 @@ try {
             if (($rel.Split('/') -contains 'figures') -and $item.Extension.ToLowerInvariant() -notin @('.png','.jpg','.jpeg','.svg','.pdf','.webp','.gif','.tif','.tiff','.bmp','.avif','.ico')) {
                 throw "figures may contain images only: $rel"
             }
-            $files.Add(@{path=$rel;sha256=(Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash.ToLowerInvariant();size=$item.Length})
+            $files.Add(@{path=$rel;sha256=(File-Hash $item.FullName);size=$item.Length})
         }
     }
     if ($Initialize) {
         $prompt = Get-Item -LiteralPath (Join-Path $projectRoot 'prompt.md') -Force
         Assert-Regular $prompt
-        $files.Add(@{path='prompt.md';sha256=(Get-FileHash -LiteralPath $prompt.FullName -Algorithm SHA256).Hash.ToLowerInvariant();size=$prompt.Length})
+        $files.Add(@{path='prompt.md';sha256=(File-Hash $prompt.FullName);size=$prompt.Length})
     }
     $manifest = @{config=$config;initialize=[bool]$Initialize;files=@($files.ToArray() | Sort-Object path);directories=@($directories.ToArray() | Sort-Object)}
     $manifestPath = Join-Path $jobRoot 'manifest.json'

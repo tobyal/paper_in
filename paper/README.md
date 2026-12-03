@@ -16,7 +16,7 @@
 
 ## 文件规则
 
-- `ori/`为默认版本，暂不创建正文；可自行新增多个Markdown文件。
+- `ori/`为默认版本；当前编辑稿为[`ori/paper_main_jsjkx_revised.md`](./ori/paper_main_jsjkx_revised.md)，图片来源与正式编号见[`ori/figure_mapping.md`](./ori/figure_mapping.md)。可新增多个Markdown文件。
 - 新增`AEI/`等版本时建立各自的`figures/`、`figure_mapping.md`、`submission/`，脚本自动发现，无需改配置。
 - Markdown使用PNG及相对路径，例如`./figures/Fig_01.png`。
 - `figures/`可保留不同格式图件，但仅同步`.png`，扩展名不区分大小写。其他文件直接跳过、不转换、不删除，仅显示跳过数量。该限制不影响其他目录的PDF、SVG等文件。
@@ -35,7 +35,7 @@
 
 Git公共目录通过Git查询。发布worktree基于远端main、使用分离HEAD，普通推送`HEAD:refs/heads/main`，不移动原检出的分支或修改其文件和暂存区。沿用服务器Git身份与现有直连能力，不强推、不合并研究分支、不初始化本地Git。
 
-原有`prompt.md`、`.gitignore`、ori映射表及发布worktree均已复用。旧稿`E:\0-paper_projects\paper_in`保持原样，本轮不复制论文正文、图件或投稿文件。
+原有`prompt.md`、`.gitignore`、ori映射表及发布worktree均已复用。旧稿`E:\0-paper_projects\paper_in`保持原样。2026-12-03已将最新版论文及其12张正式图片（含3张补充图，保留PNG/SVG/PDF）复制至`ori/`；后续主要在本目录编辑。
 
 ## 失败处理
 

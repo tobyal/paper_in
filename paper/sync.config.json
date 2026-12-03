@@ -1,0 +1,6 @@
+{
+  "ssh_host": "ubuntuA6000",
+  "repository": "/mnt/sda/ubuntu/lkx/papers/paper_in/publication/repository",
+  "origin": "git@github.com:tobyal/paper_in.git",
+  "branch": "main"
+}

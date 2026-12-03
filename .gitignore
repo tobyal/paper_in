@@ -42,3 +42,4 @@
 
 # M0 native 3DGS annotations remain server-local.
 /industrial_scene_prior_3dgs/
+/paper/**/submission/

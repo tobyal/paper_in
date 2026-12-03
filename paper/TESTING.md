@@ -25,3 +25,14 @@ python3 tools/test_sync.py
 ```
 
 测试目录位于服务器`/tmp/paper-sync-tests-*`，不会将测试正文、测试submission或故障注入钩子上传正式GitHub。
+
+## 2026-12-03 模板一致性适配：针对性验证
+
+仅验证本次文件名与PNG过滤改动，未重复运行既有故障恢复测试。使用Windows的实际`sync_paper.ps1`连接服务器临时bare仓库：
+
+- `.png`、`.PNG`、`.pNg`及中文/空格路径下的`.PnG`共4个文件成功同步并提交。
+- figures内SVG、PDF、JPG、TIFF共4个文件正常跳过，显示数量，无报错；本地原件未修改。
+- figures外的PDF正常同步；多层submission中的PDF同步服务器，但未提交。
+- 试验使用临时仓库，未向正式GitHub上传测试文件。
+
+三个正式维护脚本统一为`sync_paper.cmd`、`sync_paper.ps1`、`sync_paper_server.py`；旧入口只转发，保持单一实现。

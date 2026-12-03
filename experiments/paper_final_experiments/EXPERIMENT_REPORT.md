@@ -124,7 +124,7 @@ F01—F03仅整理真实素材到method_figure_assets，未冒充完成正式方
 
 **适用范围。** F10/F11基于SAM-assisted Pseudo-GT，未经独立人工真值认证；查询可共享设备和视角，仅作本集合描述性统计，不进行独立样本显著性检验。数量收缩本身不证明关系正确或分割更准确。正式人工GT与更独立的测试集仍为后续工作。
 
-运行：`../saga_relags_v1/envs/saga/bin/python scripts/plot_data_analysis.py --figure all`；可改为`--figure F10`、`F11`、`F12`。仅CPU绘图，输出PNG/SVG/PDF、独立子图、CSV、双语图注、布局/来源和运行记录。图见[图集](docs/GALLERY.md)。
+运行：`../saga_relags_v1/envs/saga/bin/python scripts/plot_data_analysis.py --figure all`；可改为`--figure F10`、`F11`、`F12`。仅CPU绘图，输出PNG/SVG/PDF、独立子图、CSV、双语图注、布局/来源和运行记录。图见[图集](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/paper_final_experiments/docs/GALLERY.md)。
 <!-- DATA_ANALYSIS_F10_F12_END -->
 
 <!-- DATA_ANALYSIS_QA_START -->

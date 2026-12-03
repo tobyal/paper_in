@@ -2,7 +2,7 @@
 
 实际完成 E01—E06。冻结 v2 / 25 queries / SAM-assisted Pseudo-GT；主指标23查询、44视角。
 
-优先看 [正式图集](docs/GALLERY.md)、[实验报告](EXPERIMENT_REPORT.md)、[图表索引](FIGURE_INDEX.md)。
+优先看 [正式图集](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/paper_final_experiments/docs/GALLERY.md)、[实验报告](EXPERIMENT_REPORT.md)、[图表索引](FIGURE_INDEX.md)。
 
 实测 mIoU：Box-based 62.95%，w/o Relation 46.52%，Ours 63.70%。精细提取主要提高Precision，明显损失Recall；允许33粗框输出时68.07%，作为可用性补充单列。外部方法旧数值独立重算一致。ReLaGS50次重渲染一致，未发现索引或坐标错误。
 
@@ -33,7 +33,7 @@ Models, PLY, response/affinity arrays and full renders remain on the server. Git
 <!-- DATA_ANALYSIS_F10_F12_START -->
 ## Frozen-data analysis (F10-F12)
 
-[Figures and captions](docs/GALLERY.md) · [Index](FIGURE_INDEX.md) · [Exact plotting data](source_data/data_analysis/)
+[Figures and captions](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/paper_final_experiments/docs/GALLERY.md) · [Index](FIGURE_INDEX.md) · [Exact plotting data](source_data/data_analysis/)
 
 ```bash
 ../saga_relags_v1/envs/saga/bin/python scripts/plot_data_analysis.py --figure all

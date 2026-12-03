@@ -92,6 +92,6 @@ PYTHONDONTWRITEBYTECODE=1 ../../envs/relags/bin/python scripts/snapshot_predicti
 
 ## 文件入口
 
-- [全部定量对比图](docs/GALLERY.md)：Original RGB / Reference Mask / LangSplat / THGS / ReLaGS / Ours，逐视角标注 IoU，排除样本显示 N/A。
+- [全部定量对比图](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/GALLERY.md)：Original RGB / Reference Mask / LangSplat / THGS / ReLaGS / Ours，逐视角标注 IoU，排除样本显示 N/A。
 - [汇总 CSV](evaluation/metrics/summary.csv)、[逐视角](evaluation/metrics/per_view.csv)、[逐查询](evaluation/metrics/per_query.csv)、[逐关系](evaluation/metrics/per_relation.csv)。
 - evaluation/pseudo_ground_truth/ 下保存原图、目标 IDs、相机、提示、候选、最终参考、叠加图、质量记录和锁文件。

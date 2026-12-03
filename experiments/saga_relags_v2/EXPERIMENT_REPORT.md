@@ -24,7 +24,7 @@
 
 33对象之间有 13,376 个冲突Gaussian ID。按存储float16亲和度最大值分配，相等时固定M0顺序。料架08失去6479、料架09失去6895、物料车04失去2个，9个原可用对象没有改变。不同门控/提示的分数尚未校准，料架08/09相邻区域的归属仍需独立核查，不能把无重复当作分割正确率。
 
-所有初始、修正、阈值及门控尝试均保留。最终 [33设备图集](docs/GALLERY.md) 每台有训练RGB、同相机完整原生渲染、M0粗裁剪、SAGA斜/侧/顶视与真实三维投影。M0粗裁剪不是真值。
+所有初始、修正、阈值及门控尝试均保留。最终 [33设备图集](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/docs/GALLERY.md) 每台有训练RGB、同相机完整原生渲染、M0粗裁剪、SAGA斜/侧/顶视与真实三维投影。M0粗裁剪不是真值。
 
 ## 3. 按类别与逐设备结果
 
@@ -130,19 +130,19 @@
 
 |运行|退出状态|秒|日志|
 |---|---|---:|---|
-|A_bounded_comparison|completed|5.82|[logs/A_bounded_comparison/20261126T160742959753Z/run.log](evidence/logs/A_bounded_comparison/20261126T160742959753Z/run.log)|
-|A_freeze|completed|0.55|[logs/A_freeze/20261126T161006085400Z/run.log](evidence/logs/A_freeze/20261126T161006085400Z/run.log)|
-|A_initial_extraction|completed|40.89|[logs/A_initial_extraction/20261126T160043831230Z/run.log](evidence/logs/A_initial_extraction/20261126T160043831230Z/run.log)|
-|A_initial_inspection|completed|14.22|[logs/A_initial_inspection/20261126T160158024111Z/run.log](evidence/logs/A_initial_inspection/20261126T160158024111Z/run.log)|
-|A_prompt_refinement|completed|0.48|[logs/A_prompt_refinement/20261126T160539430906Z/run.log](evidence/logs/A_prompt_refinement/20261126T160539430906Z/run.log)|
-|A_references|completed|79.15|[logs/A_references/20261126T155910538410Z/run.log](evidence/logs/A_references/20261126T155910538410Z/run.log)|
-|A_refined_extraction|completed|7.77|[logs/A_refined_extraction/20261126T160539978478Z/run.log](evidence/logs/A_refined_extraction/20261126T160539978478Z/run.log)|
-|A_refined_inspection|completed|16.40|[logs/A_refined_inspection/20261126T160606598991Z/run.log](evidence/logs/A_refined_inspection/20261126T160606598991Z/run.log)|
-|A_scale_lower|completed|4.99|[logs/A_scale_lower/20261126T160623075262Z/run.log](evidence/logs/A_scale_lower/20261126T160623075262Z/run.log)|
-|A_scale_upper|completed|4.99|[logs/A_scale_upper/20261126T160628137499Z/run.log](evidence/logs/A_scale_upper/20261126T160628137499Z/run.log)|
-|BC_world_model|completed|13.65|[logs/BC_world_model/20261126T161433568461Z/run.log](evidence/logs/BC_world_model/20261126T161433568461Z/run.log)|
-|D_regression|completed|0.54|[logs/D_regression/20261126T161602120962Z/run.log](evidence/logs/D_regression/20261126T161602120962Z/run.log)|
-|compact_gallery|completed|1.05|[logs/compact_gallery/20261126T162417528900Z/run.log](evidence/logs/compact_gallery/20261126T162417528900Z/run.log)|
-|final_validation|completed|8.72|[logs/final_validation/20261126T161951113533Z/run.log](evidence/logs/final_validation/20261126T161951113533Z/run.log)|
-|final_visualizations|completed|26.12|[logs/final_visualizations/20261126T161752108303Z/run.log](evidence/logs/final_visualizations/20261126T161752108303Z/run.log)|
-|initialize|completed|3.21|[logs/initialize/20261126T155752955562Z/run.log](evidence/logs/initialize/20261126T155752955562Z/run.log)|
+|A_bounded_comparison|completed|5.82|[logs/A_bounded_comparison/20261126T160742959753Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/A_bounded_comparison/20261126T160742959753Z/run.log)|
+|A_freeze|completed|0.55|[logs/A_freeze/20261126T161006085400Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/A_freeze/20261126T161006085400Z/run.log)|
+|A_initial_extraction|completed|40.89|[logs/A_initial_extraction/20261126T160043831230Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/A_initial_extraction/20261126T160043831230Z/run.log)|
+|A_initial_inspection|completed|14.22|[logs/A_initial_inspection/20261126T160158024111Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/A_initial_inspection/20261126T160158024111Z/run.log)|
+|A_prompt_refinement|completed|0.48|[logs/A_prompt_refinement/20261126T160539430906Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/A_prompt_refinement/20261126T160539430906Z/run.log)|
+|A_references|completed|79.15|[logs/A_references/20261126T155910538410Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/A_references/20261126T155910538410Z/run.log)|
+|A_refined_extraction|completed|7.77|[logs/A_refined_extraction/20261126T160539978478Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/A_refined_extraction/20261126T160539978478Z/run.log)|
+|A_refined_inspection|completed|16.40|[logs/A_refined_inspection/20261126T160606598991Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/A_refined_inspection/20261126T160606598991Z/run.log)|
+|A_scale_lower|completed|4.99|[logs/A_scale_lower/20261126T160623075262Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/A_scale_lower/20261126T160623075262Z/run.log)|
+|A_scale_upper|completed|4.99|[logs/A_scale_upper/20261126T160628137499Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/A_scale_upper/20261126T160628137499Z/run.log)|
+|BC_world_model|completed|13.65|[logs/BC_world_model/20261126T161433568461Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/BC_world_model/20261126T161433568461Z/run.log)|
+|D_regression|completed|0.54|[logs/D_regression/20261126T161602120962Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/D_regression/20261126T161602120962Z/run.log)|
+|compact_gallery|completed|1.05|[logs/compact_gallery/20261126T162417528900Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/compact_gallery/20261126T162417528900Z/run.log)|
+|final_validation|completed|8.72|[logs/final_validation/20261126T161951113533Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/final_validation/20261126T161951113533Z/run.log)|
+|final_visualizations|completed|26.12|[logs/final_visualizations/20261126T161752108303Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/final_visualizations/20261126T161752108303Z/run.log)|
+|initialize|completed|3.21|[logs/initialize/20261126T155752955562Z/run.log](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/evidence/logs/initialize/20261126T155752955562Z/run.log)|

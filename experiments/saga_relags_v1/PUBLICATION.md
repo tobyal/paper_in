@@ -23,5 +23,5 @@ SAGA/SAM许可证保存在`licenses/`；其他嵌套组件保留原许可证。�
 
 - [运行说明](README.md)
 - [完整实验报告](EXPERIMENT_REPORT.md)
-- [关键结果图集](docs/GALLERY.md)
+- [关键结果图集](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v1/docs/GALLERY.md)
 - [实际数值及执行记录](evidence/)

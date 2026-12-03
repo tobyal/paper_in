@@ -8,7 +8,7 @@
 
 ## GitHub阅读入口
 
-[关键结果图集](docs/GALLERY.md) · [归档范围与恢复](PUBLICATION.md) · [轻量结果证据](evidence/)
+[关键结果图集](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v1/docs/GALLERY.md) · [归档范围与恢复](PUBLICATION.md) · [轻量结果证据](evidence/)
 
 仓库只包含精选结果；下文的完整数据和检查点路径指服务器实验目录。
 

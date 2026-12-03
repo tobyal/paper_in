@@ -43,3 +43,31 @@
 # M0 native 3DGS annotations remain server-local.
 /industrial_scene_prior_3dgs/
 /paper/**/submission/
+
+# Compact code/report archive (2026-12-04). Full artifacts stay on the server.
+/docs/figures/
+/docs/industrial_world_model/figures/
+/docs/industrial_world_model/manifest.json
+/docs/GALLERY*.md
+/docs/industrial_world_model/GALLERY*.md
+/experiments/**/GALLERY*.md
+/experiments/**/docs/figures/
+/experiments/**/*.png
+/experiments/**/*.jpg
+/experiments/**/*.jpeg
+/experiments/**/*.svg
+/experiments/**/*.pdf
+/experiments/**/logs/
+/experiments/paper_final_experiments/figures/*/
+/experiments/paper_final_experiments/method_figure_assets/
+/experiments/paper_final_experiments/E01_external_comparison/human_review/
+/experiments/paper_final_experiments/E02_ablation/predictions/
+/experiments/paper_final_experiments/E03_entity_construction/objects/
+/experiments/paper_final_experiments/E05_multiview_application/multiview/*/
+/experiments/paper_final_experiments/E05_multiview_application/nearest/*/
+/experiments/paper_final_experiments/source_data/data_analysis/runs/
+/experiments/paper_final_experiments/source_data/protected_before.json
+/experiments/relational_retrieval_benchmark/outputs/
+/experiments/relational_retrieval_benchmark/evaluation/pseudo_ground_truth/Q*/
+/experiments/relational_retrieval_benchmark/evaluation/pseudo_ground_truth/objects/
+/experiments/paper_final_experiments/E05_multiview_application/nearest/*.json

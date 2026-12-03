@@ -33,12 +33,12 @@
 
 ## 查询、视角和输出
 
-[完整协议](EXPERIMENT_PROTOCOL.md) 和 configs/*.json 给出全部冻结参数、类别、关系及相机。M0 的确定性几何只用于查询候选设计和相机覆盖参考，尚未成为人工 GT。冻结发生于所有正式批量查询之前。
+[完整协议](../EXPERIMENT_PROTOCOL.md) 和 configs/*.json 给出全部冻结参数、类别、关系及相机。M0 的确定性几何只用于查询候选设计和相机覆盖参考，尚未成为人工 GT。冻结发生于所有正式批量查询之前。
 共 29 个不同保留相机、50 个查询—视角组合；统一 938×528。
 
 每个 `outputs/<method>/Qxxx/` 保存 result.json、原始查询、精细索引/PLY（适用方法）及每相机响应、掩膜、热图、叠加图、相机。THGS 离线中间结果在 outputs/thgs/model/，ReLaGS 适配中间结果在 outputs/relags/coordinate_adaptation/。
 
-[全部结果图集](docs/GALLERY.md) 覆盖五种关系和全部查询的固定视角，另有跨八类设备的代表性案例与三维独立区域图。具体目视观察见 [VISUAL_REVIEW](docs/VISUAL_REVIEW.md)。
+[全部结果图集](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/GALLERY.md) 覆盖五种关系和全部查询的固定视角，另有跨八类设备的代表性案例与三维独立区域图。具体目视观察见 [VISUAL_REVIEW](VISUAL_REVIEW.md)。
 
 ## 兼容性与失败记录
 

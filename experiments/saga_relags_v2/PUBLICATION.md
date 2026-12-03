@@ -11,7 +11,7 @@
 - [运行说明](README.md)
 - [完整实验报告](EXPERIMENT_REPORT.md)
 - [相对v1修改记录](MODIFICATION_REPORT.md)
-- [33台设备及查询图集](docs/GALLERY.md)
+- [33台设备及查询图集](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/docs/GALLERY.md)
 - [实际证据](evidence/)
 
 `PUBLICATION_MANIFEST.json`记录每个服务器来源文件的原始与发布哈希。仅文档导航作发布适配；算法代码逐字节一致。原v1、M0、基线和本次服务器实验均不修改。

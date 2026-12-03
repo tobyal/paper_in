@@ -2,7 +2,7 @@
 
 本轮主表精度采用统一的 23 条查询 / 44 个视角；25/25 是各方法的执行数，不是全部查询均有可靠参考。6 个视角统一排除。参考和预测均已锁定。
 
-[完整定量报告](QUANTITATIVE_EVALUATION_REPORT.md) · [带参考与 IoU 的全部结果图](docs/GALLERY.md)
+[完整定量报告](QUANTITATIVE_EVALUATION_REPORT.md) · [带参考与 IoU 的全部结果图](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/GALLERY.md)
 
 # 工业场景关系检索外部对比：实际运行报告
 
@@ -44,7 +44,7 @@
 
 每个 `outputs/<method>/Qxxx/` 保存 result.json、原始查询、精细索引/PLY（适用方法）及每相机响应、掩膜、热图、叠加图、相机。THGS 离线中间结果在 outputs/thgs/model/，ReLaGS 适配中间结果在 outputs/relags/coordinate_adaptation/。
 
-[全部结果图集](docs/GALLERY.md) 覆盖五种关系和全部查询的固定视角，另有跨八类设备的代表性案例与三维独立区域图。具体目视观察见 [VISUAL_REVIEW](docs/VISUAL_REVIEW.md)。
+[全部结果图集](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/GALLERY.md) 覆盖五种关系和全部查询的固定视角，另有跨八类设备的代表性案例与三维独立区域图。具体目视观察见 [VISUAL_REVIEW](docs/VISUAL_REVIEW.md)。
 
 ## 兼容性与失败记录
 

@@ -6,7 +6,7 @@
 
 33个工业设备全部处理：20可用、10局部可用、3待改进。8类语义、33节点/2020几何边、先设备后实例的查询逻辑已完成。复用v1 iteration_10000，无重新训练。M0 r29、原生3DGS和旧工程保持只读。
 
-先看 [结果图集](docs/GALLERY.md)、[实验报告](EXPERIMENT_REPORT.md) 和 [修改记录](MODIFICATION_REPORT.md)。这些是Codex视觉审核及工程验证结果，不是独立人工真值。
+先看 [结果图集](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/saga_relags_v2/docs/GALLERY.md)、[实验报告](EXPERIMENT_REPORT.md) 和 [修改记录](MODIFICATION_REPORT.md)。这些是Codex视觉审核及工程验证结果，不是独立人工真值。
 
 ## 直接查询
 

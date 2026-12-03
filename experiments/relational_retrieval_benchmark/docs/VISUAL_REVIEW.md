@@ -1,21 +1,21 @@
 # 实际结果目视检查与解释边界
 
-检查了原始 RGB、相机对齐渲染，以及 Q001、Q002、Q003、Q004、Q005、Q006、Q011、Q017、Q019、Q025 的双视角对比；覆盖五种关系和八类目标。以下是对实际高亮区域的观察，不是独立人工分割真值，也不是准确率结论。全部 25 条查询保留在 [图集](GALLERY.md)。
+检查了原始 RGB、相机对齐渲染，以及 Q001、Q002、Q003、Q004、Q005、Q006、Q011、Q017、Q019、Q025 的双视角对比；覆盖五种关系和八类目标。以下是对实际高亮区域的观察，不是独立人工分割真值，也不是准确率结论。全部 25 条查询保留在 [图集](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/GALLERY.md)。
 
 ## 直接观察到的案例
 
 | 查询 | 实际输出与问题 |
 |---|---|
-| [Q001 冷风机在工作台左侧](figures/queries/Q001.jpg) | LangSplat 和 THGS 在 frame_000329 都覆盖中央冷风机，同时激活其他冷风机；THGS 还包含一小片地面。Ours 集中在中央一台。ReLaGS 该视角为空，另一视角高亮画面上缘的背景结构，触发官方回退。 |
-| [Q002 蓝色箱组在分隔料架左侧](figures/queries/Q002.jpg) | LangSplat 高亮多个蓝色箱区域；Ours 集中到一个箱组，但其精细边界仍需人工检查。THGS 和 ReLaGS 在这两个视角只有很小区域或空掩膜。 |
-| [Q003 带黑色工件夹具台在物料车左侧](figures/queries/Q003.jpg) | Ours 能同时显示黑色工件与夹具底座。LangSplat 还激活前景料架及其他设备；THGS 在一个视角为空，另一个视角主要选中前景料架。ReLaGS 命中的是夹具台局部，而非可见完整设备。 |
-| [Q004 工作台在冷风机左侧](figures/queries/Q004.jpg) | LangSplat 与 THGS 的主要高亮落在参照类别冷风机上；Ours 高亮侧面的工作台。这是完整关系句可能偏向参照名词的直观例子。 |
-| [Q005 多层料架在装配夹具台左侧](figures/queries/Q005.jpg) | Ours 在首视角包含前排多架设备；LangSplat 也覆盖较多料架但混有其他区域。THGS/ReLaGS 主要选中另一个料架，在另一视角变成前景大区域。Ours 此查询同时有不可用精细实例，不能把显示的多个料架视为完整答案。 |
-| [Q006 物料车在多层料架右侧](figures/queries/Q006.jpg) | Ours 两视角都集中到中央物料车，LangSplat 广泛高亮多个架/车状结构，THGS 选择其他区域，ReLaGS 两视角为空。 |
-| [Q011 装配夹具台在蓝色箱组前方](figures/queries/Q011.jpg) | LangSplat/THGS 的显著区域偏向后方箱体或架体，ReLaGS 主要覆盖冷风机，Ours 的高亮集中在白色夹具台。复杂细长构件、底部和遮挡边界仍需像素级核验。 |
-| [Q017 分隔料架在冷风机后方](figures/queries/Q017.jpg) | LangSplat 同时高亮料架与冷风机；THGS 偏向冷风机；ReLaGS 两视角为空；Ours 返回远处的一组分隔料架结构。 |
-| [Q019 蓝色箱组在工作台后方](figures/queries/Q019.jpg) | **Ours 的明确局限案例**：查询成功命中 obj_141f3e5dbe3a，但精细实例不可用，两个视角均为空；其粗框没有被伪装成分割。LangSplat 和 THGS 都覆盖了可见蓝色箱组，尽管存在底部遗漏或局部孔洞；ReLaGS 仅有箱体小片区域。该外部方法正例已纳入代表性展示。 |
-| [Q025 物料车附近的多层料架](figures/queries/Q025.jpg) | 在 frame_000121，THGS、ReLaGS 和 LangSplat 都覆盖较大的前景料架；说明外部方法并非全部无效。Ours 高亮范围较窄，且存在精细实例缺失；目前不能仅凭面积断言覆盖更大或更小的一方更准确。 |
+| [Q001 冷风机在工作台左侧](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/figures/queries/Q001.jpg) | LangSplat 和 THGS 在 frame_000329 都覆盖中央冷风机，同时激活其他冷风机；THGS 还包含一小片地面。Ours 集中在中央一台。ReLaGS 该视角为空，另一视角高亮画面上缘的背景结构，触发官方回退。 |
+| [Q002 蓝色箱组在分隔料架左侧](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/figures/queries/Q002.jpg) | LangSplat 高亮多个蓝色箱区域；Ours 集中到一个箱组，但其精细边界仍需人工检查。THGS 和 ReLaGS 在这两个视角只有很小区域或空掩膜。 |
+| [Q003 带黑色工件夹具台在物料车左侧](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/figures/queries/Q003.jpg) | Ours 能同时显示黑色工件与夹具底座。LangSplat 还激活前景料架及其他设备；THGS 在一个视角为空，另一个视角主要选中前景料架。ReLaGS 命中的是夹具台局部，而非可见完整设备。 |
+| [Q004 工作台在冷风机左侧](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/figures/queries/Q004.jpg) | LangSplat 与 THGS 的主要高亮落在参照类别冷风机上；Ours 高亮侧面的工作台。这是完整关系句可能偏向参照名词的直观例子。 |
+| [Q005 多层料架在装配夹具台左侧](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/figures/queries/Q005.jpg) | Ours 在首视角包含前排多架设备；LangSplat 也覆盖较多料架但混有其他区域。THGS/ReLaGS 主要选中另一个料架，在另一视角变成前景大区域。Ours 此查询同时有不可用精细实例，不能把显示的多个料架视为完整答案。 |
+| [Q006 物料车在多层料架右侧](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/figures/queries/Q006.jpg) | Ours 两视角都集中到中央物料车，LangSplat 广泛高亮多个架/车状结构，THGS 选择其他区域，ReLaGS 两视角为空。 |
+| [Q011 装配夹具台在蓝色箱组前方](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/figures/queries/Q011.jpg) | LangSplat/THGS 的显著区域偏向后方箱体或架体，ReLaGS 主要覆盖冷风机，Ours 的高亮集中在白色夹具台。复杂细长构件、底部和遮挡边界仍需像素级核验。 |
+| [Q017 分隔料架在冷风机后方](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/figures/queries/Q017.jpg) | LangSplat 同时高亮料架与冷风机；THGS 偏向冷风机；ReLaGS 两视角为空；Ours 返回远处的一组分隔料架结构。 |
+| [Q019 蓝色箱组在工作台后方](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/figures/queries/Q019.jpg) | **Ours 的明确局限案例**：查询成功命中 obj_141f3e5dbe3a，但精细实例不可用，两个视角均为空；其粗框没有被伪装成分割。LangSplat 和 THGS 都覆盖了可见蓝色箱组，尽管存在底部遗漏或局部孔洞；ReLaGS 仅有箱体小片区域。该外部方法正例已纳入代表性展示。 |
+| [Q025 物料车附近的多层料架](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/figures/queries/Q025.jpg) | 在 frame_000121，THGS、ReLaGS 和 LangSplat 都覆盖较大的前景料架；说明外部方法并非全部无效。Ours 高亮范围较窄，且存在精细实例缺失；目前不能仅凭面积断言覆盖更大或更小的一方更准确。 |
 
 ## 各方法的实际表现
 

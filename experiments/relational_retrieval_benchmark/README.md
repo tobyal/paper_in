@@ -3,7 +3,7 @@
 25 frozen category–relation–category queries; LangSplat, THGS, ReLaGS and frozen v2 Ours. Independent accuracy GT is pending.
 
 - [Actual experiment report](EXPERIMENT_REPORT.md)
-- [Complete qualitative gallery](docs/GALLERY.md)
+- [Complete qualitative gallery](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/GALLERY.md)
 - [Protocol and fairness conditions](EXPERIMENT_PROTOCOL.md)
 - [Assets, versions and server paths](BASELINE_ASSETS.md)
 - [Human GT interface](evaluation/ground_truth/README.md)
@@ -26,4 +26,4 @@ The light Git review bundle includes code/configs/reports/key images and raw num
 
 ## SAM-assisted Pseudo-GT quantitative extension
 
-Measured metrics are now available on 23 queries / 44 shared views. See [quantitative report](QUANTITATIVE_EVALUATION_REPORT.md) and [six-column gallery](docs/GALLERY.md). Run `scripts/evaluate_pseudo_metrics.py` and `scripts/publish_pseudo_evaluation.py` in the existing relags environment to regenerate these tables/figures. Original `evaluate_metrics.py` remains the separate human-GT interface; `finalize.py` documents the historical qualitative run and should not overwrite the updated reports.
+Measured metrics are now available on 23 queries / 44 shared views. See [quantitative report](QUANTITATIVE_EVALUATION_REPORT.md) and [six-column gallery](https://github.com/tobyal/paper_in/blob/b4dc3ccf778bcaa533a5cbdeebeaa049b46e53ad/experiments/relational_retrieval_benchmark/docs/GALLERY.md). Run `scripts/evaluate_pseudo_metrics.py` and `scripts/publish_pseudo_evaluation.py` in the existing relags environment to regenerate these tables/figures. Original `evaluate_metrics.py` remains the separate human-GT interface; `finalize.py` documents the historical qualitative run and should not overwrite the updated reports.
